@@ -24,6 +24,41 @@
 
 ---
 
+## ☁️ Cloud9 Markets Edition
+
+> **Audit note — Checked by Cloud9 Markets, 10 Dec 2026 (base commit `d8cea8b`):**
+> We audited the upstream `51bodila/quant-trading-math` codebase line by line: core `qtmath/` is pure `numpy` + `scipy`, contains zero network calls or telemetry, and passes all 205/205 upstream unit tests. On this `cloud9-edition` branch we added 10 runnable Google Colab notebooks (no Python install needed), the `qm.check_backtest` reality checker + CLI, a 50-formula cross-check & edge-case pass (fixing 6 numerical/validation bugs; **228 tests passing**), and one visual chart per level.
+>
+> **Full interactive companion guide:** [cloud9markets.com/quant-trading-math.html](https://www.cloud9markets.com/quant-trading-math.html) · Contact: `hello@cloud9markets.com` · *Educational material only, not financial advice.*
+
+### 🎯 Start here (beginners — zero setup, runs in your browser)
+
+New to quant math or reading on your phone? Start with **Levels 1 → 2 → 8** first, then run your own numbers through the backtest checker:
+
+1. **[Level 1 · Probability](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level01_probability.ipynb)** — Bayes' rule, expectation, variance, Poisson arrivals
+2. **[Level 2 · Statistics](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level02_statistics.ipynb)** — standard error, Sharpe t-stat, OLS, why 20 backtests create fake winners
+3. **[Level 8 · Portfolio & Risk](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level08_portfolio_risk.ipynb)** — CAPM, Sharpe, Kelly sizing, VaR, Expected Shortfall, drawdown
+4. **[Is My Backtest Real? (Demo Notebook)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/check_backtest_demo.ipynb)** — test whether a Sharpe ratio survives multiple trials
+
+### 🔍 "Is my backtest real?" — 1-line checker & CLI
+
+```python
+import qtmath as qm
+from qtmath.check import load_returns_csv
+
+returns = load_returns_csv("examples/sample_returns.csv")
+report = qm.check_backtest(returns, n_trials=20, periods_per_year=252)
+print(report["verdict"], "| DSR:", round(report["deflated_sharpe"], 3))
+```
+
+```bash
+python -m qtmath.check examples/sample_returns.csv --n-trials 20
+```
+
+Reports annualized Sharpe, t-stat, Deflated Sharpe Ratio across `n_trials`, max drawdown, 95% VaR/ES, half-Kelly sizing, and a plain verdict (`likely real`, `maybe`, or `likely luck`).
+
+---
+
 ## ⚡ What is this?
 
 **The entire math behind quant trading bots, in one repo.** 10 levels, 50 formulas. For every formula you get:
@@ -38,6 +73,10 @@ Every number on the sheet is reproduced by a unit test. **205 tests, 148 functio
 ## 🚀 Install
 
 ```bash
+# Cloud9 edition (includes check_backtest, CLI, and bug fixes)
+pip install "git+https://github.com/cloud9markets/quant-trading-math@cloud9-edition"
+
+# Or original upstream main by @51bodila
 pip install git+https://github.com/51bodila/quant-trading-math
 ```
 
@@ -62,18 +101,18 @@ Every level is also a submodule: `qm.probability`, `qm.statistics`, `qm.linear_a
   <img src="assets/quant-math-sheet.png" alt="The entire quant theory on one sheet: 10 levels and 50 formulas" width="460">
 </p>
 
-| Level | What it answers | The 5 formulas | Code |
-|:-:|---|---|---|
-| **[1 · Probability](levels/01-probability/README.md)** | *the language of uncertainty* | Bayes' rule · linearity of expectation · variance · total expectation · key distributions | [`level01_probability.py`](qtmath/level01_probability.py) |
-| **[2 · Statistics](levels/02-statistics/README.md)** | *is it real or is it noise?* | standard error · t-stat of a Sharpe · OLS · correlation and R² · multiple testing | [`level02_statistics.py`](qtmath/level02_statistics.py) |
-| **[3 · Linear algebra](levels/03-linear-algebra/README.md)** | *how everything moves together* | covariance matrix · portfolio variance · eigenvalues and PCA · inverse and conditioning · shrinkage | [`level03_linear_algebra.py`](qtmath/level03_linear_algebra.py) |
-| **[4 · Calculus & optimization](levels/04-calculus-optimization/README.md)** | *find the best decision* | Taylor · gradient descent · Lagrange · mean-variance weights · convexity and Jensen | [`level04_calculus_optimization.py`](qtmath/level04_calculus_optimization.py) |
-| **[5 · Time series](levels/05-time-series/README.md)** | *markets have memory, sometimes* | log returns · autocorrelation · ADF · cointegration and half-life · GARCH(1,1) | [`level05_time_series.py`](qtmath/level05_time_series.py) |
-| **[6 · Stochastic calculus](levels/06-stochastic-calculus/README.md)** | *the math of random paths* | random walk · Brownian motion · GBM · Itô's lemma · gambler's ruin | [`level06_stochastic_calculus.py`](qtmath/level06_stochastic_calculus.py) |
-| **[7 · Derivatives](levels/07-derivatives/README.md)** | *pricing the future* | Black-Scholes · put-call parity · the Greeks · implied vol · gamma P&L | [`level07_derivatives.py`](qtmath/level07_derivatives.py) |
-| **[8 · Portfolio & risk](levels/08-portfolio-risk/README.md)** | *how much to bet, how much you can lose* | CAPM · Fama-French · Sharpe · Kelly · VaR, ES and drawdown | [`level08_portfolio_risk.py`](qtmath/level08_portfolio_risk.py) |
-| **[9 · Microstructure & execution](levels/09-microstructure-and-execution/README.md)** | *where the edge leaks out* | spread and mid · order-book imbalance · square-root impact · VWAP, TWAP, shortfall · Avellaneda-Stoikov | [`level09_microstructure.py`](qtmath/level09_microstructure.py) |
-| **[10 · Research & ML](levels/10-research-ml/README.md)** | *the art of not fooling yourself* | backtest biases · walk-forward · deflated Sharpe · precision, recall, F1 · regime HMM | [`level10_research_ml.py`](qtmath/level10_research_ml.py) |
+| Level | What it answers | The 5 formulas | Code | Colab |
+|:-:|---|---|---|---|
+| **[1 · Probability](levels/01-probability/README.md)** | *the language of uncertainty* | Bayes' rule · linearity of expectation · variance · total expectation · key distributions | [`level01_probability.py`](qtmath/level01_probability.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level01_probability.ipynb) |
+| **[2 · Statistics](levels/02-statistics/README.md)** | *is it real or is it noise?* | standard error · t-stat of a Sharpe · OLS · correlation and R² · multiple testing | [`level02_statistics.py`](qtmath/level02_statistics.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level02_statistics.ipynb) |
+| **[3 · Linear algebra](levels/03-linear-algebra/README.md)** | *how everything moves together* | covariance matrix · portfolio variance · eigenvalues and PCA · inverse and conditioning · shrinkage | [`level03_linear_algebra.py`](qtmath/level03_linear_algebra.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level03_linear_algebra.ipynb) |
+| **[4 · Calculus & optimization](levels/04-calculus-optimization/README.md)** | *find the best decision* | Taylor · gradient descent · Lagrange · mean-variance weights · convexity and Jensen | [`level04_calculus_optimization.py`](qtmath/level04_calculus_optimization.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level04_calculus_optimization.ipynb) |
+| **[5 · Time series](levels/05-time-series/README.md)** | *markets have memory, sometimes* | log returns · autocorrelation · ADF · cointegration and half-life · GARCH(1,1) | [`level05_time_series.py`](qtmath/level05_time_series.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level05_time_series.ipynb) |
+| **[6 · Stochastic calculus](levels/06-stochastic-calculus/README.md)** | *the math of random paths* | random walk · Brownian motion · GBM · Itô's lemma · gambler's ruin | [`level06_stochastic_calculus.py`](qtmath/level06_stochastic_calculus.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level06_stochastic_calculus.ipynb) |
+| **[7 · Derivatives](levels/07-derivatives/README.md)** | *pricing the future* | Black-Scholes · put-call parity · the Greeks · implied vol · gamma P&L | [`level07_derivatives.py`](qtmath/level07_derivatives.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level07_derivatives.ipynb) |
+| **[8 · Portfolio & risk](levels/08-portfolio-risk/README.md)** | *how much to bet, how much you can lose* | CAPM · Fama-French · Sharpe · Kelly · VaR, ES and drawdown | [`level08_portfolio_risk.py`](qtmath/level08_portfolio_risk.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level08_portfolio_risk.ipynb) |
+| **[9 · Microstructure & execution](levels/09-microstructure-and-execution/README.md)** | *where the edge leaks out* | spread and mid · order-book imbalance · square-root impact · VWAP, TWAP, shortfall · Avellaneda-Stoikov | [`level09_microstructure.py`](qtmath/level09_microstructure.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level09_microstructure.ipynb) |
+| **[10 · Research & ML](levels/10-research-ml/README.md)** | *the art of not fooling yourself* | backtest biases · walk-forward · deflated Sharpe · precision, recall, F1 · regime HMM | [`level10_research_ml.py`](qtmath/level10_research_ml.py) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level10_research_ml.ipynb) |
 
 ## 🧭 Your path
 
@@ -123,4 +162,4 @@ If this helped you, **star the repo** so others can find it, and **[follow @51bo
 
 MIT. See [LICENSE](LICENSE). Educational material, **not financial advice**. Trading involves risk of loss. Test on paper first.
 
-<div align="center"><sub>Made by <a href="https://x.com/51bodila">@51bodila</a></sub></div>
+<div align="center"><sub>Original repo by <a href="https://x.com/51bodila">@51bodila</a> · Cloud9 edition maintained by <a href="https://www.cloud9markets.com/quant-trading-math.html">Cloud9 Markets</a></sub></div>
