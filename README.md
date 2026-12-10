@@ -17,7 +17,6 @@
 ![Deps](https://img.shields.io/badge/deps-numpy_+_scipy-1F1E1D?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-1F1E1D?style=flat-square)](LICENSE)
 
-[![Follow @51bodila](https://img.shields.io/badge/Follow-@51bodila-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=51bodila)
 [![Interactive sheet](https://img.shields.io/badge/Interactive_sheet-quant--trading--math.fullist.dev-2563eb?style=for-the-badge)](https://quant-trading-math.fullist.dev)
 
 </div>
@@ -162,4 +161,4 @@ If this helped you, **star the repo** so others can find it. Original project by
 
 MIT. See [LICENSE](LICENSE). Educational material, **not financial advice**. Trading involves risk of loss. Test on paper first.
 
-<div align="center"><sub>Original repo by <a href="https://x.com/51bodila">@51bodila</a> · Cloud9 edition maintained by <a href="https://www.cloud9markets.com/quant-trading-math.html">Cloud9 Markets</a></sub></div>
+<div align="center"><sub>Original repo by <a href="https://github.com/51bodila/quant-trading-math">51bodila</a> · Cloud9 edition maintained by <a href="https://www.cloud9markets.com/quant-trading-math.html">Cloud9 Markets</a></sub></div>
