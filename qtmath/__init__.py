@@ -41,7 +41,7 @@ from .level08_portfolio_risk import (
     max_drawdown,
 )
 from .level09_microstructure import spread_bps, book_imbalance, sqrt_impact, implementation_shortfall
-from .check import check_backtest
+from ._check import check_backtest
 
 kelly_fraction = kelly_bet_fraction
 """Alias of :func:`kelly_bet_fraction`: f* = (b*p - q) / b."""
