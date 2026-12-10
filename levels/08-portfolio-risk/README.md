@@ -10,6 +10,10 @@ Tools used in the industry: numpy, cvxpy
 
 Code: [`qtmath/level08_portfolio_risk.py`](../../qtmath/level08_portfolio_risk.py) · Tests: [`tests/test_level08.py`](../../tests/test_level08.py)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level08_portfolio_risk.ipynb)
+
+![Kelly growth curve and 95% VaR vs Expected Shortfall](chart.png)
+
 ---
 
 ### 8.1 CAPM

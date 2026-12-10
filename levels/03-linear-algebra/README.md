@@ -10,6 +10,10 @@ Tools used in the industry: numpy.linalg, scikit-learn
 
 Code for this level: [`qtmath/level03_linear_algebra.py`](../../qtmath/level03_linear_algebra.py). Tests: [`tests/test_level03.py`](../../tests/test_level03.py).
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level03_linear_algebra.ipynb)
+
+![Two-asset diversification and Ledoit-Wolf shrinkage conditioning](chart.png)
+
 ---
 
 ### 3.1 Covariance matrix

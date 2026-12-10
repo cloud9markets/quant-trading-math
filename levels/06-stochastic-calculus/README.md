@@ -10,6 +10,10 @@ Tools used in the industry: numpy (Monte Carlo)
 
 Code: [`qtmath/level06_stochastic_calculus.py`](../../qtmath/level06_stochastic_calculus.py) · Tests: [`tests/test_level06.py`](../../tests/test_level06.py)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level06_stochastic_calculus.ipynb)
+
+![GBM price paths and Gambler's Ruin win probability](chart.png)
+
 ---
 
 ### 6.1 Random walk

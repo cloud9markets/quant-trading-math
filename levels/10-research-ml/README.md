@@ -12,6 +12,10 @@ Code for this level: [`qtmath/level10_research_ml.py`](../../qtmath/level10_rese
 
 Researcher (levels 1, 2, 5, 10). Developer (1-3, 9). Trader (1, 7, 8, 9). Risk (2, 3, 5, 8). Level 10 is the filter for everything you built in levels 1 to 9: it tells you which results are real.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level10_research_ml.ipynb)
+
+![Deflated Sharpe luck hurdle SR0 and online HMM regime filter](chart.png)
+
 ---
 
 ### 10.1 Backtest biases

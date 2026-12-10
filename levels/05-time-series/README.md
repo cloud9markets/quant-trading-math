@@ -8,6 +8,10 @@ Tools used in the industry: statsmodels, arch
 
 **Who needs it:** researcher, risk.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level05_time_series.ipynb)
+
+![Spread half-life decay and GARCH(1,1) volatility forecast](chart.png)
+
 ---
 
 ### 5.1 Log returns

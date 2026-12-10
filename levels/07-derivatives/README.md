@@ -10,6 +10,10 @@ Tools used in the industry: py_vollib, QuantLib
 
 All code below lives in `qtmath/level07_derivatives.py`. Example used everywhere: spot S = 100, strike K = 100, rate r = 5%, volatility σ = 20%, time T = 1 year.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level07_derivatives.ipynb)
+
+![Black-Scholes option prices and ATM Gamma spike near expiry](chart.png)
+
 ---
 
 ### 7.1 Black-Scholes
