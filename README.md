@@ -156,7 +156,7 @@ MIT OCW 18.S096 (Mathematics with Applications in Finance) · 3Blue1Brown (Essen
 
 ## ⭐ Support
 
-If this helped you, **star the repo** so others can find it, and **[follow @51bodila on 𝕏](https://x.com/intent/follow?screen_name=51bodila)**. The interactive version of the sheet lives at **[quant-trading-math.fullist.dev](https://quant-trading-math.fullist.dev)**.
+If this helped you, **star the repo** so others can find it. Original project by 51bodila: [51bodila/quant-trading-math](https://github.com/51bodila/quant-trading-math). Interactive sheet: [quant-trading-math.fullist.dev](https://quant-trading-math.fullist.dev).
 
 ## ⚖️ License & disclaimer
 
