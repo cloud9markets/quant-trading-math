@@ -246,6 +246,8 @@ def breakeven_move(sigma_implied, S, dt):
     >>> round(float(breakeven_move(0.20, 100, 1 / 252)), 3)
     1.26
     """
+    if np.any(np.asarray(S, dtype=float) <= 0):
+        raise ValueError("S must be positive")
     if np.any(np.asarray(sigma_implied) < 0) or np.any(np.asarray(dt) < 0):
         raise ValueError("sigma and dt must be non-negative")
     out = np.asarray(S) * np.asarray(sigma_implied) * np.sqrt(np.asarray(dt))

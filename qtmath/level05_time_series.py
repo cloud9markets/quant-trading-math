@@ -169,10 +169,13 @@ def adf_statistic(y, lags: int = 0) -> float:
     resid = Y - X @ beta
     dof = n - X.shape[1]
     s2 = float(resid @ resid) / dof
-    cov = s2 * np.linalg.inv(X.T @ X)
-    se = math.sqrt(cov[1, 1])
-    if se == 0:
+    try:
+        cov = s2 * np.linalg.inv(X.T @ X)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError("degenerate regression") from exc
+    if cov[1, 1] <= 0 or not np.isfinite(cov[1, 1]):
         raise ValueError("degenerate regression")
+    se = math.sqrt(cov[1, 1])
     return float(beta[1] / se)
 
 
@@ -323,6 +326,8 @@ def garch_forecast(omega: float, alpha: float, beta: float,
     """
     if horizon < 1:
         raise ValueError("horizon must be >= 1")
+    if var_now < 0 or not np.isfinite(var_now):
+        raise ValueError("var_now must be finite and non-negative")
     V = garch_long_run_variance(omega, alpha, beta)
     h = np.arange(horizon)
     return V + (alpha + beta) ** h * (var_now - V)

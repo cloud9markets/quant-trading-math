@@ -304,8 +304,8 @@ def hmm_filter(returns, P, means, stds, init=None) -> np.ndarray:
     mu = np.asarray(means, dtype=float)
     sd = np.asarray(stds, dtype=float)
     k = P.shape[0]
-    if r.ndim != 1 or r.size == 0:
-        raise ValueError("returns must be a non-empty 1-D array")
+    if r.ndim != 1 or r.size == 0 or not np.all(np.isfinite(r)):
+        raise ValueError("returns must be a non-empty finite 1-D array")
     if mu.shape != (k,) or sd.shape != (k,):
         raise ValueError("means and stds must have one entry per state")
     if (sd <= 0).any():
@@ -339,10 +339,12 @@ def fit_gaussian_hmm(returns, n_states: int = 2, n_iter: int = 100, seed: int = 
     """
     r = np.asarray(returns, dtype=float)
     k = int(n_states)
-    if r.ndim != 1 or r.size < 10:
-        raise ValueError("returns must be 1-D with at least 10 observations")
+    if r.ndim != 1 or r.size < 10 or not np.all(np.isfinite(r)):
+        raise ValueError("returns must be a finite 1-D array with at least 10 observations")
     if k < 2:
         raise ValueError("n_states must be at least 2")
+    if r.std() == 0:
+        raise ValueError("returns must have positive variance")
     rng = np.random.default_rng(seed)
     qs = np.quantile(r, (np.arange(k) + 0.5) / k)
     mu = qs + rng.normal(0, r.std() * 0.01, k)

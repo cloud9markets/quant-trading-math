@@ -156,8 +156,8 @@ def variance(values: Sequence[float], probs: Sequence[float] | None = None) -> f
         if not np.isclose(p.sum(), 1.0):
             raise ValueError("probs must sum to 1")
     ex = float(np.dot(p, x))
-    ex2 = float(np.dot(p, x * x))
-    return max(ex2 - ex * ex, 0.0)
+    dx = x - ex
+    return float(np.dot(p, dx * dx))
 
 
 def variance_of_sum(var_x: float, var_y: float, cov_xy: float) -> float:
