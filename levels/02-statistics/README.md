@@ -10,7 +10,7 @@ Tools used in the industry: statsmodels, scipy
 
 Code: [`qtmath/level02_statistics.py`](../../qtmath/level02_statistics.py) · Tests: [`tests/test_level02.py`](../../tests/test_level02.py)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level02_statistics.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-v1/notebooks/level02_statistics.ipynb)
 
 ![Multiple-testing false-win curve and years needed for t = 2](chart.png)
 

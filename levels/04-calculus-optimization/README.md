@@ -10,7 +10,7 @@ Tools used in the industry: scipy.optimize, cvxpy
 
 Code lives in [`qtmath/level04_calculus_optimization.py`](../../qtmath/level04_calculus_optimization.py). Tests: `python -m pytest tests/test_level04.py -q`.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level04_calculus_optimization.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-v1/notebooks/level04_calculus_optimization.ipynb)
 
 ![Volatility drag curve and gradient descent stability](chart.png)
 

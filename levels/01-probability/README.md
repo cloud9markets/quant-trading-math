@@ -10,7 +10,7 @@ Tools used in the industry: numpy, scipy.stats
 
 All code below lives in [`qtmath/level01_probability.py`](../../qtmath/level01_probability.py) and is tested in `tests/test_level01.py`.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level01_probability.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-v1/notebooks/level01_probability.ipynb)
 
 ![Bayes posterior update and Poisson order arrivals](chart.png)
 

@@ -7,7 +7,7 @@ Tools used in the industry: order book data, pandas
 
 **Who needs it:** developer, trader.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-edition/notebooks/level09_microstructure.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cloud9markets/quant-trading-math/blob/cloud9-v1/notebooks/level09_microstructure.ipynb)
 
 ![Square-root market impact and Avellaneda-Stoikov quote skew](chart.png)
 
